@@ -7,7 +7,6 @@ document.documentElement.classList.add('js');
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const clp = n => '$' + Math.round(n).toLocaleString('es-CL');
 const waLink = text => `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
 
 /* ---------- Navbar ---------- */
@@ -88,31 +87,6 @@ tabs.forEach(tab => tab.addEventListener('click', () => {
   tiles.forEach(tile => tile.classList.toggle('is-hidden', f !== 'all' && tile.dataset.cat !== f));
 }));
 
-/* ---------- Planes: mensual / trimestral ---------- */
-const billing = $('.billing');
-let billingMode = 'mes';
-const setBilling = mode => {
-  billingMode = mode;
-  billing.classList.toggle('is-tri', mode === 'tri');
-  $$('.billing__opt').forEach(b => {
-    const on = b.dataset.billing === mode;
-    b.classList.toggle('is-active', on);
-    b.setAttribute('aria-checked', String(on));
-  });
-  $$('.plan').forEach(plan => {
-    const price = $('.plan__price', plan);
-    const amount = $('.plan__amount', price);
-    const save = $('.plan__save', plan);
-    amount.textContent = clp(price.dataset[mode]);
-    $('.plan__per', price).textContent = mode === 'tri' ? '/trimestre' : '/mes';
-    save.textContent = mode === 'tri'
-      ? `Equivale a ${clp(save.dataset.eq)}/mes · ahorras ${clp(save.dataset.save)}`
-      : ' ';
-    amount.classList.remove('is-swap'); void amount.offsetWidth; amount.classList.add('is-swap');
-  });
-};
-$$('.billing__opt').forEach(b => b.addEventListener('click', () => setBilling(b.dataset.billing)));
-
 /* ---------- Preselección de plan ---------- */
 const planSelect = $('#f-plan');
 $$('[data-plan]').forEach(btn => btn.addEventListener('click', () => {
@@ -144,14 +118,12 @@ form.addEventListener('submit', e => {
   }
   note.classList.remove('is-error');
 
-  const periodo = billingMode === 'tri' ? ' (trimestral)' : '';
-  const plan = data.plan === 'Aún no lo sé' ? data.plan : data.plan + periodo;
   const lines = [
     'Hola Juan Pablo 👋 Quiero agendar mi evaluación gratuita.',
     '',
     `• Nombre: ${nombre}`,
     `• WhatsApp: ${tel}`,
-    `• Plan de interés: ${plan}`,
+    `• Plan de interés: ${data.plan}`,
     `• Objetivo: ${data.objetivo}`,
     `• Disponibilidad: ${data.horario}`,
   ];

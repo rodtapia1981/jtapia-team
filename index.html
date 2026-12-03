@@ -175,30 +175,45 @@
         </div>
 
         <!--
-          Para agregar fotos: copia la imagen en /img y reemplaza un bloque
-          "tile--slot" por uno como el de abajo, con data-cat="tarima" o "transformacion".
+          Para agregar fotos: copia la imagen en /img y añade un <figure class="tile ..."> con
+          data-cat="tarima" o "transformacion". Clases de tamaño: tile--feature (2x2), tile--tall (1x2), tile--wide (2x1).
         -->
         <div class="grid" id="galleryGrid">
-          <figure class="tile tile--tall" data-cat="tarima">
+          <figure class="tile tile--feature" data-cat="tarima">
             <img src="img/hero.jpg" alt="Alonso González recibe su PRO Card WNBF Chile Classic Physique" loading="lazy">
             <figcaption><span>WNBF Chile</span>PRO Card · Classic Physique</figcaption>
           </figure>
-          <figure class="tile" data-cat="tarima">
-            <img src="img/slide3.jpg" alt="Atleta del team con su medalla junto a Juan Pablo Tapia en WNBF Perú" loading="lazy">
-            <figcaption><span>WNBF Perú</span>Medalla · Backstage</figcaption>
+          <figure class="tile tile--tall" data-cat="tarima">
+            <img src="img/constanza-tarima.jpg" alt="Constanza Clark en tarima en WNBF Perú" loading="lazy">
+            <figcaption><span>WNBF Perú</span>Constanza Clark · Bikini</figcaption>
+          </figure>
+          <figure class="tile tile--tall" data-cat="transformacion">
+            <img src="img/backstage-1.jpg" alt="Joaquín Jefferies en backstage antes de subir a tarima" loading="lazy">
+            <figcaption><span>Backstage</span>Joaquín Jefferies · Pre tarima</figcaption>
+          </figure>
+          <figure class="tile tile--tall" data-cat="tarima">
+            <img src="img/coach-constanza-chile.jpg" alt="Juan Pablo Tapia junto a Constanza Clark en la tarima de WNBF Chile" loading="lazy">
+            <figcaption><span>WNBF Chile</span>Coach & atleta en tarima</figcaption>
+          </figure>
+          <figure class="tile tile--tall" data-cat="tarima">
+            <img src="img/constanza-chile.jpg" alt="Constanza Clark posando en WNBF Chile Strongest" loading="lazy">
+            <figcaption><span>WNBF Chile</span>Constanza Clark · Bikini Jr.</figcaption>
+          </figure>
+          <figure class="tile tile--wide" data-cat="tarima">
+            <img src="img/coach-atleta-medalla.jpg" alt="Juan Pablo Tapia junto a Joaquín Jefferies con su medalla en backstage" loading="lazy">
+            <figcaption><span>Backstage</span>Joaquín Jefferies · Medalla y premio</figcaption>
+          </figure>
+          <figure class="tile tile--tall" data-cat="transformacion">
+            <img src="img/backstage-2.jpg" alt="Joaquín Jefferies mostrando su condición en backstage" loading="lazy">
+            <figcaption><span>Backstage</span>Joaquín Jefferies · Condición</figcaption>
+          </figure>
+          <figure class="tile tile--tall" data-cat="tarima">
+            <img src="img/coach-constanza-peru.jpg" alt="Constanza Clark con su medalla de oro junto a Juan Pablo Tapia en WNBF Perú" loading="lazy">
+            <figcaption><span>WNBF Perú</span>Oro · Bikini Jr.</figcaption>
           </figure>
           <figure class="tile tile--wide" data-cat="transformacion">
             <img src="img/team.jpg" alt="Atletas de JTapiaTeam posando en el gimnasio" loading="lazy">
             <figcaption><span>Team</span>Check-in de temporada</figcaption>
-          </figure>
-          <figure class="tile tile--slot" data-cat="transformacion">
-            <div class="slot"><span class="slot__icon">⇆</span><strong>Antes / Después</strong><small>Próximamente</small></div>
-          </figure>
-          <figure class="tile tile--slot" data-cat="tarima">
-            <div class="slot"><span class="slot__icon">★</span><strong>Posing en tarima</strong><small>Próximamente</small></div>
-          </figure>
-          <figure class="tile tile--slot" data-cat="transformacion">
-            <div class="slot"><span class="slot__icon">◎</span><strong>Check-in físico</strong><small>Próximamente</small></div>
           </figure>
         </div>
 
@@ -239,6 +254,23 @@
           </div>
         </article>
 
+        <article class="champ champ--reverse reveal">
+          <div class="champ__media">
+            <img src="img/constanza-peru.jpg" alt="Constanza Clark en tarima en WNBF Perú" loading="lazy">
+            <span class="champ__ribbon">Oro WNBF Perú</span>
+          </div>
+          <div class="champ__body">
+            <p class="eyebrow">Atleta destacada</p>
+            <h3 class="champ__name">Constanza Clark</h3>
+            <p class="champ__title">Campeona <b>Bikini Jr.</b> WNBF Perú · podio en Chile y Perú</p>
+            <ul class="results">
+              <li><span class="place place--1">1º</span><div><b>WNBF Perú</b><small>Bikini Jr.</small></div></li>
+              <li><span class="place place--2">2º</span><div><b>WNBF Chile</b><small>Bikini Jr.</small></div></li>
+              <li><span class="place place--3">3º</span><div><b>WNBF Perú</b><small>Bikini Open</small></div></li>
+            </ul>
+          </div>
+        </article>
+
         <div class="athletes">
           <article class="athlete athlete--coach reveal">
             <header><p class="eyebrow">Head coach · atleta</p><h3>Juan Pablo Tapia</h3></header>
@@ -249,6 +281,17 @@
               <li><span class="place">4º</span><div><b>WNBF Chile 2025</b><small>Men’s Physique</small></div></li>
               <li><span class="place">4º</span><div><b>WNBF Perú 2025</b><small>Bodybuilding</small></div></li>
               <li><span class="place">5º</span><div><b>WNBF Worlds 2023</b><small>Men’s Physique</small></div></li>
+            </ul>
+          </article>
+          <article class="athlete reveal">
+            <header><p class="eyebrow">Atleta</p><h3>Joaquín Jefferies</h3></header>
+            <ul class="results results--compact">
+              <li><span class="place place--1">1º</span><div><b>INBA</b><small>Culturismo Jr.</small></div></li>
+              <li><span class="place place--2">2º</span><div><b>INBA</b><small>Classic Jr.</small></div></li>
+              <li><span class="place place--2">2º</span><div><b>WNBF Chile</b><small>Culturismo Jr.</small></div></li>
+              <li><span class="place place--2">2º</span><div><b>WNBF Chile</b><small>Classic Jr.</small></div></li>
+              <li><span class="place place--2">2º</span><div><b>NPC Naturals</b><small>Culturismo Jr.</small></div></li>
+              <li><span class="place place--2">2º</span><div><b>NPC Naturals</b><small>Classic Jr.</small></div></li>
             </ul>
           </article>
           <article class="athlete reveal">
@@ -273,65 +316,50 @@
     <section class="section plans" id="planes">
       <div class="container">
         <div class="section__head">
-          <p class="eyebrow reveal">Planes de preparación</p>
-          <h2 class="h2 reveal">Elige tu <span class="gold">nivel</span></h2>
-          <p class="section__lead reveal">Todos incluyen la metodología JTapiaTeam. El pago trimestral te ahorra hasta $45.000.</p>
+          <p class="eyebrow reveal">Plan de Competencia</p>
+          <h2 class="h2 reveal">Un plan. <span class="gold">Nivel tarima.</span></h2>
+          <p class="section__lead reveal">Preparación completa con todo incluido. Elige cómo pagar: mes a mes o trimestral con ahorro de $50.000.</p>
         </div>
 
-        <div class="billing reveal" role="radiogroup" aria-label="Periodo de pago">
-          <button class="billing__opt is-active" role="radio" aria-checked="true" data-billing="mes">Mensual</button>
-          <button class="billing__opt" role="radio" aria-checked="false" data-billing="tri">Trimestral <span class="billing__save">Ahorra</span></button>
-          <span class="billing__thumb" aria-hidden="true"></span>
-        </div>
-
-        <div class="plans__grid">
+        <div class="plans__grid plans__grid--two">
           <article class="plan reveal">
             <header class="plan__head">
-              <h3>Plan Básico</h3>
-              <p class="plan__for">Para empezar con estructura</p>
+              <p class="plan__tag">Plan de Competencia</p>
+              <h3>Mensual</h3>
+              <p class="plan__for">Flexibilidad mes a mes</p>
             </header>
-            <p class="plan__price" data-mes="55000" data-tri="150000"><span class="plan__amount">$55.000</span><span class="plan__per">/mes</span></p>
-            <p class="plan__save" data-save="15000" data-eq="50000">&nbsp;</p>
+            <p class="plan__price"><span class="plan__amount">$80.000</span><span class="plan__per">/mes</span></p>
+            <p class="plan__save">&nbsp;</p>
             <ul class="plan__list">
-              <li>Planificación de entrenamiento personalizado</li>
+              <li>Entrenamiento personalizado</li>
               <li>Guía nutricional</li>
+              <li>Revisión cada 15 días</li>
               <li>Contacto vía WhatsApp</li>
+              <li>Feedback constante</li>
             </ul>
-            <a href="#contacto" class="btn btn--ghost btn--block" data-plan="Plan Básico">Elegir Básico</a>
+            <a href="#contacto" class="btn btn--ghost btn--block" data-plan="Plan de Competencia · Mensual">Elegir mensual</a>
           </article>
 
           <article class="plan plan--featured reveal">
-            <span class="plan__badge">Más elegido</span>
+            <span class="plan__badge">Mejor valor · Ahorra $50.000</span>
             <header class="plan__head">
-              <h3>Plan Premium</h3>
-              <p class="plan__for">Progreso constante con ajustes</p>
+              <p class="plan__tag">Plan de Competencia</p>
+              <h3>Trimestral</h3>
+              <p class="plan__for">Un bloque completo de preparación</p>
             </header>
-            <p class="plan__price" data-mes="65000" data-tri="160000"><span class="plan__amount">$65.000</span><span class="plan__per">/mes</span></p>
-            <p class="plan__save" data-save="35000" data-eq="53333">&nbsp;</p>
+            <p class="plan__price"><span class="plan__amount">$190.000</span><span class="plan__per">/trimestre</span></p>
+            <p class="plan__save">Equivale a $63.333/mes · <s>$240.000</s></p>
             <ul class="plan__list">
-              <li class="plan__inherit">Todo lo del Básico</li>
-              <li><b>Revisiones y ajustes cada 15 días</b></li>
+              <li>Entrenamiento personalizado</li>
+              <li>Guía nutricional</li>
+              <li>Revisión cada 15 días</li>
+              <li>Contacto vía WhatsApp</li>
+              <li>Feedback constante</li>
             </ul>
-            <a href="#contacto" class="btn btn--gold btn--block" data-plan="Plan Premium">Elegir Premium</a>
-          </article>
-
-          <article class="plan plan--pro reveal">
-            <span class="plan__badge plan__badge--dark">Tarima & PRO</span>
-            <header class="plan__head">
-              <h3>Plan de Competencia</h3>
-              <p class="plan__for">Preparación completa para competir</p>
-            </header>
-            <p class="plan__price" data-mes="75000" data-tri="180000"><span class="plan__amount">$75.000</span><span class="plan__per">/mes</span></p>
-            <p class="plan__save" data-save="45000" data-eq="60000">&nbsp;</p>
-            <ul class="plan__list">
-              <li class="plan__inherit">Todo lo del Premium</li>
-              <li><b>Feedback técnico de posing</b></li>
-              <li><b>Videollamada cada 15 días</b></li>
-            </ul>
-            <a href="#contacto" class="btn btn--ghost btn--block" data-plan="Plan de competencia">Elegir Competencia</a>
+            <a href="#contacto" class="btn btn--gold btn--block" data-plan="Plan de Competencia · Trimestral">Elegir trimestral</a>
           </article>
         </div>
-        <p class="footnote reveal">¿No sabes cuál elegir? <a href="#contacto" data-plan="Aún no lo sé">Agenda tu evaluación gratuita</a> y lo definimos juntos.</p>
+        <p class="footnote reveal">¿Dudas? <a href="#contacto" data-plan="Aún no lo sé">Agenda tu evaluación gratuita</a> y lo definimos juntos.</p>
       </div>
     </section>
 
@@ -349,7 +377,7 @@
           </details>
           <details class="qa reveal">
             <summary>¿Cómo son las revisiones cada 15 días?</summary>
-            <div class="qa__a"><p>Me envías fotos de check-in, peso, medidas y cómo te has sentido con el entrenamiento y la alimentación. Con eso ajusto cargas, volumen y nutrición para que sigas progresando. En el Plan de Competencia además hacemos videollamada y revisamos tu posing.</p></div>
+            <div class="qa__a"><p>Me envías fotos de check-in, peso, medidas y cómo te has sentido con el entrenamiento y la alimentación. Con eso ajusto cargas, volumen y nutrición para que sigas progresando.</p></div>
           </details>
           <details class="qa reveal">
             <summary>¿Trabajas con principiantes?</summary>
@@ -399,9 +427,8 @@
             <label for="f-plan">Plan de interés</label>
             <select id="f-plan" name="plan">
               <option>Aún no lo sé</option>
-              <option>Plan Básico</option>
-              <option>Plan Premium</option>
-              <option>Plan de competencia</option>
+              <option>Plan de Competencia · Mensual</option>
+              <option>Plan de Competencia · Trimestral</option>
             </select>
           </div>
           <div class="field">

@@ -285,8 +285,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .tile.is-hidden { display: none; }
 .tile--tall { grid-row: span 2; }
+.tile--feature { grid-column: span 2; grid-row: span 2; }
 .tile--wide { grid-column: span 2; }
-.tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s var(--ease), filter .5s; filter: saturate(.85); }
+.tile img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transition: transform .7s var(--ease), filter .5s; filter: saturate(.85); }
 .tile:hover img { transform: scale(1.05); filter: saturate(1); }
 .tile figcaption {
   position: absolute; inset: auto 0 0; padding: 30px 14px 12px;
@@ -294,11 +295,6 @@ ul { margin: 0; padding: 0; list-style: none; }
   color: var(--white); font-size: 13px; font-weight: 600;
 }
 .tile figcaption span { display: block; font: 700 10px/1 var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
-.tile--slot { border: 1px dashed rgba(212,175,55,.3); background: repeating-linear-gradient(135deg, rgba(255,255,255,.015) 0 10px, transparent 10px 20px), var(--card); }
-.slot { height: 100%; display: grid; place-content: center; text-align: center; gap: 4px; padding: 12px; }
-.slot__icon { font-size: 22px; color: var(--gold); }
-.slot strong { color: var(--white); font-size: 14px; }
-.slot small { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
 .gallery__cta { text-align: center; margin-top: 32px; }
 
 /* ---------- Trophy ---------- */
@@ -309,6 +305,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   border: 1px solid var(--line-gold); border-radius: 26px;
   box-shadow: 0 0 0 1px rgba(212,175,55,.05), 0 50px 100px -40px rgba(212,175,55,.25);
 }
+.champ + .champ { margin-top: 18px; }
 .champ__media { position: relative; }
 .champ__media img { width: 100%; aspect-ratio: 4/3.2; object-fit: cover; object-position: 50% 30%; }
 .champ__media::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, #11131b); }
@@ -358,25 +355,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 
 /* ---------- Plans ---------- */
 .plans { background: var(--bg-2); border-block: 1px solid var(--line); }
-.billing {
-  position: relative; display: grid; grid-template-columns: 1fr 1fr;
-  width: min(340px, 100%); margin: 0 auto 36px; padding: 5px;
-  background: var(--card); border: 1px solid var(--line); border-radius: 999px;
-}
-.billing__opt {
-  position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 8px;
-  min-height: 44px; border: 0; background: none; border-radius: 999px;
-  color: var(--text); font-weight: 700; font-size: 14px; cursor: pointer; transition: color .3s;
-}
-.billing__opt.is-active { color: #120E02; }
-.billing__save { padding: 3px 7px; border-radius: 999px; background: rgba(212,175,55,.15); color: var(--gold-2); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; transition: background .3s, color .3s; }
-.billing__opt.is-active .billing__save { background: rgba(0,0,0,.18); color: #120E02; }
-.billing__thumb {
-  position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px);
-  background: var(--grad-gold); border-radius: 999px;
-  transition: transform .35s var(--ease);
-}
-.billing.is-tri .billing__thumb { transform: translateX(100%); }
 .plans__grid { display: grid; gap: 16px; align-items: stretch; }
 .plan {
   position: relative; display: flex; flex-direction: column;
@@ -401,6 +379,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   font: 800 11px/1 var(--sans); letter-spacing: .14em; text-transform: uppercase;
 }
 .plan__badge--dark { background: #0b0c12; color: var(--gold-2); border: 1px solid var(--line-gold); }
+.plan__tag { margin: 0 0 6px; font: 700 11px/1 var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+.plan__save s { color: var(--text); font-weight: 400; }
 .plan__head h3 { font: 400 34px/1 var(--display); letter-spacing: .03em; text-transform: uppercase; }
 .plan__for { margin: 6px 0 20px; font-size: 14px; }
 .plan__price { display: flex; align-items: baseline; gap: 6px; margin: 0; }
@@ -416,8 +396,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 .plan__list b { color: var(--white); font-weight: 600; }
 .plan__inherit { color: var(--text) !important; font-style: italic; }
-.plan__amount.is-swap { animation: swap .4s var(--ease); }
-@keyframes swap { 0% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: none; } }
 
 /* ---------- FAQ ---------- */
 .accordion { display: grid; gap: 10px; }
@@ -525,8 +503,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   .stats__grid { gap: 16px; }
   .stat { padding: 28px 24px; }
   .grid { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 220px; gap: 14px; }
-  .athletes { grid-template-columns: 1fr 1fr; }
-  .athlete--coach { grid-row: span 2; }
+  .athletes { display: block; columns: 2; column-gap: 14px; }
+  .athlete { break-inside: avoid; margin-bottom: 14px; }
   .form { padding: 34px 30px; }
 }
 
@@ -581,11 +559,16 @@ ul { margin: 0; padding: 0; list-style: none; }
   .champ { grid-template-columns: 1.05fr 1fr; }
   .champ__media img { height: 100%; aspect-ratio: auto; min-height: 520px; }
   .champ__media::after { background: linear-gradient(90deg, transparent 60%, #12141c); }
+  .champ--reverse { grid-template-columns: 1fr 1.05fr; }
+  .champ--reverse .champ__media { order: 2; }
+  .champ--reverse .champ__media::after { background: linear-gradient(270deg, transparent 60%, #12141c); }
+  .champ--reverse .champ__ribbon { left: auto; right: 16px; }
   .champ__body { padding: 48px 44px; align-self: center; }
-  .athletes { grid-template-columns: 1.3fr 1fr 1fr; gap: 18px; margin-top: 18px; }
-  .athlete--coach { grid-row: auto; }
+  .athletes { columns: 3; column-gap: 18px; margin-top: 18px; }
+  .athlete { margin-bottom: 18px; }
 
   .plans__grid { grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: center; }
+  .plans__grid--two { grid-template-columns: repeat(2, minmax(0, 440px)); justify-content: center; gap: 28px; }
   .plan { padding: 36px 30px 30px; }
   .plan--featured { padding-block: 48px 40px; }
 
