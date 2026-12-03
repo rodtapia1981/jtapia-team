@@ -212,6 +212,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* ---------- Stats ---------- */
 .stats { padding: 56px 0; background: var(--bg); }
 .stats__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.stats__grid .stat:last-child { grid-column: 1 / -1; }
 .stat {
   position: relative; padding: 22px 18px;
   background: linear-gradient(180deg, var(--card), var(--bg-2));
@@ -545,7 +546,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   .hero__lead { font-size: 19px; }
   .hero__scroll { display: block; }
 
-  .stats__grid { grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .stats__grid { grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .stats__grid .stat:last-child { grid-column: auto; }
 
   .method__grid { grid-template-columns: 1fr 1.05fr; gap: 80px; align-items: center; }
   .method__media { transform: translateY(0); }
