@@ -1,7 +1,7 @@
 /* JTapiaTeam · interacciones */
 
-// ⚠️ Reemplazar por el WhatsApp real (código de país + número, sin + ni espacios). Ej: 56912345678
-const WHATSAPP = '56900000000';
+// WhatsApp de Juan Pablo (código de país + número, sin + ni espacios)
+const WHATSAPP = '56971717670';
 
 document.documentElement.classList.add('js');
 
